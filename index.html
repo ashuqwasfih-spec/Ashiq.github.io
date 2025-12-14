@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة حب</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #c62828;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 2;
+  }
+
+  p {
+    font-size: 20px;
+    margin: 10px 0;
+  }
+
+  .buttons {
+    margin-top: 20px;
+    position: relative;
+    height: 60px;
+  }
+
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+  }
+
+  .yes {
+    background: #e91e63;
+    color: white;
+  }
+
+  .no {
+    background: #ccc;
+    position: absolute;
+  }
+
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 22px;
+    animation: floatUp 5s linear forwards;
+    z-index: 1;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_4b9f4b4f2f.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <p>صباحو يا حلو يا أمور ❤🫶🏻</p>
+  <p>تتزوجيني؟ 💍</p>
+
+  <div class="buttons">
+    <button class="yes" onclick="alert('عرفت إنك رح تقولي نعم 😍❤')">
+      نعم أكيد 💕
+    </button>
+    <button class="no" id="noBtn">
+      لا 🙄
+    </button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * 200 + "px";
+  noBtn.style.top = Math.random() * 40 + "px";
+});
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 500);
+</script>
+
+</body>
+</html>
